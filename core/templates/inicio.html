@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4">Bienvenido, {{ user.first_name }}</h1>
+    <p class="lead">Busca videos, reprodúcelos y guárdalos en tu colección personal.</p>
+    <div class="mt-4">
+        <a href="{% url 'buscar' %}" class="btn btn-primary btn-lg mx-2">Comenzar a Buscar</a>
+        <a href="{% url 'mi_lista' %}" class="btn btn-secondary btn-lg mx-2">Ver mis guardados</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-video"></i> Mis Videos Subidos</h2>
+    <a href="{% url 'subir_video' %}" class="btn btn-success"><i class="fas fa-plus"></i> Nuevo Video</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover table-bordered bg-white shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Video</th>
+                <th>Estado Actual</th>
+                <th>Fecha Subida</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for video in videos %}
+            <tr>
+                <td style="width: 40%;">
+                    <div class="d-flex">
+                        <img src="https://img.youtube.com/vi/{{ video.video_id }}/default.jpg" class="me-3 rounded" width="120">
+                        <div>
+                            <h5 class="mb-1">{{ video.titulo }}</h5>
+                            <a href="https://youtu.be/{{ video.video_id }}" target="_blank" class="small text-decoration-none">Ver en YouTube <i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    {% if video.estado == 'public' %} <span class="badge bg-success">Público</span>
+                    {% elif video.estado == 'private' %} <span class="badge bg-danger">Privado</span>
+                    {% else %} <span class="badge bg-warning text-dark">No Listado</span>
+                    {% endif %}
+                </td>
+                <td>{{ video.fecha_subida|date:"d M Y H:i" }}</td>
+                <td>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-outline-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                            Cambiar Estado
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <form action="{% url 'actualizar_estado' video.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="nuevo_estado" value="public">
+                                    <button class="dropdown-item">Hacer Público</button>
+                                </form>
+                            </li>
+                            <li>
+                                <form action="{% url 'actualizar_estado' video.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="nuevo_estado" value="private">
+                                    <button class="dropdown-item">Hacer Privado</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal{{ video.id }}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+
+                    <div class="modal fade" id="deleteModal{{ video.id }}" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">¿Eliminar Video?</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Esto eliminará <strong>{{ video.titulo }}</strong> permanentemente de YouTube y de tu base de datos local.</p>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                    <a href="{% url 'borrar_subido' video.id %}" class="btn btn-danger">Sí, eliminar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center py-4">No has subido videos aún.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

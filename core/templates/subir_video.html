@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0"><i class="fas fa-upload"></i> Subir Video a YouTube</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <small><i class="fas fa-info-circle"></i> Nota: Al subir el video, este consumirá cuota de tu API. Asegúrate de que el archivo no sea excesivamente pesado para esta demostración.</small>
+                </div>
+                
+                <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Título</label>
+                        {{ form.titulo }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        {{ form.descripcion }}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Privacidad</label>
+                            {{ form.estado }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Archivo de Video</label>
+                            {{ form.archivo_video }}
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg" onclick="mostrarLoader()">
+                            <span id="btnText">Subir Video</span>
+                            <span id="loader" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function mostrarLoader() {
+    document.getElementById('btnText').textContent = 'Subiendo a YouTube (Espera)...';
+    document.getElementById('loader').classList.remove('d-none');
+}
+</script>
+{% endblock %}

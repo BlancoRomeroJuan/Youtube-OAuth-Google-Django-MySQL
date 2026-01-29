@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="height: 80vh;">
+    <div class="col-md-5 text-center">
+        <div class="card shadow-lg p-5">
+            <h1 class="mb-4 text-danger"><i class="fab fa-youtube"></i> TubeManager</h1>
+            <p class="lead text-muted mb-4">Accede para gestionar tus videos favoritos de YouTube.</p>
+            <a href="{% url 'google_login' %}" class="btn btn-outline-danger btn-lg w-100">
+                <i class="fab fa-google me-2"></i> Iniciar sesión con Google
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
